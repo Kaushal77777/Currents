@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currents</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%239b6bff'/%3E%3Cpath d='M5 18c4-6 8 6 12 0s8-6 10 0' stroke='%23fff' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Currents</h1>
+      <p class="tagline">Track the time. Let it happen.</p>
+    </div>
+    <div id="now-playing" class="now-playing" aria-live="polite"></div>
+  </header>
+
+  <div id="timer-bar" class="timer-bar" hidden></div>
+
+  <main>
+    <section class="toolbar">
+      <nav id="year-tabs" class="year-tabs" aria-label="Time range"></nav>
+      <button id="new-goal-btn" class="btn primary" type="button">+ New goal</button>
+    </section>
+
+    <section id="goals" class="goals" aria-label="Goals"></section>
+
+    <section class="panel" id="shelf-panel">
+      <div class="panel-head">
+        <h2>Album shelf</h2>
+        <span id="badge-count" class="muted small"></span>
+      </div>
+      <p class="muted small" style="margin-top:-6px">Each goal plays through its album: tracks unlock one by one as that goal grows. Change a goal's album from its ⋯ menu.</p>
+      <div id="shelf" class="shelf"></div>
+    </section>
+
+    <section class="panel">
+      <div>
+        <div class="panel-head"><h2>Your lines</h2></div>
+        <p class="muted small">Favourite lyric lines or anything that gets you going. One shows up in the Now&nbsp;playing card each day. They're stored only in your local data file.</p>
+        <form id="line-form" class="line-form">
+          <input id="line-input" type="text" maxlength="300" placeholder="Paste a line you love…" aria-label="New line">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <ul id="lines" class="lines"></ul>
+      </div>
+    </section>
+
+    <footer class="foot muted small">Currents keeps everything in <code>data/currents.json</code> on this laptop.</footer>
+  </main>
+
+  <dialog id="dialog" class="dialog"></dialog>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <input id="ics-input" type="file" accept=".ics,text/calendar" hidden>
+</body>
+</html>

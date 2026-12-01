@@ -1,0 +1,6 @@
+# Your personal data stays on this laptop
+data/
+
+__pycache__/
+*.pyc
+.DS_Store

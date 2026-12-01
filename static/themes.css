@@ -1,0 +1,234 @@
+/*
+ * Themes. Each block only sets custom properties, so any element can carry
+ * data-theme="..." and everything inside it takes that palette. The page uses
+ * "home"; every goal card carries its own album.
+ *
+ * Album colours follow each cover's palette *and its proportions* — e.g. Currents
+ * is mostly violet and blue with thin streaks of red and yellow. No artwork is used.
+ *
+ *   --c1 … --c5   the album palette, dominant → rare
+ *   --stripe      the palette as a band, in cover proportions (card top edge, picker)
+ *   --bar         progress-bar fill
+ *   --l0 … --l4   contribution-grid levels (empty → 1.5× target)
+ */
+
+:root,
+[data-theme="home"] {
+  --scheme: dark;
+  --bg: #0d0e12;
+  --surface: rgba(22, 24, 31, 0.86);
+  --surface-2: rgba(34, 37, 47, 0.92);
+  --border: #2a2d39;
+  --text: #eceef4;
+  --muted: #979cab;
+  --accent: #eceef4;
+  --accent-text: #0d0e12;
+  --danger: #ff6b7d;
+  --c1: #6a3df0; --c2: #e8772e; --c3: #3fd6a0; --c4: #ff3b2f; --c5: #ffcf3a;
+  --stripe: linear-gradient(90deg, #6a3df0 0 20%, #e8772e 20% 40%, #3fd6a0 40% 55%, #ef9cc1 55% 68%, #ff3b2f 68% 82%, #ffcf3a 82% 92%, #f2efe8 92%);
+  --bar: linear-gradient(90deg, var(--c1), var(--c2));
+  --l0: #1e2029; --l1: #353a4c; --l2: #565e7a; --l3: #8f97b6; --l4: #e0e4f2;
+  --font-display: "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-spacing: 0.02em;
+  --radius: 14px;
+  --border-width: 1px;
+  --backdrop:
+    radial-gradient(ellipse 45% 35% at 8% 0%, rgba(106, 61, 240, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 95% 8%, rgba(232, 119, 46, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 105%, rgba(63, 214, 160, 0.10), transparent 70%);
+}
+
+/* Currents (2015) — violet/indigo field of flowing lines, a few red & yellow streaks. */
+[data-theme="currents"] {
+  --scheme: dark;
+  --bg: #0b0a1d;
+  --surface: rgba(22, 19, 52, 0.80);
+  --surface-2: rgba(38, 32, 82, 0.90);
+  --border: #31296d;
+  --text: #eee9ff;
+  --muted: #a39dd0;
+  --accent: #8f63ff;
+  --accent-text: #ffffff;
+  --danger: #ff5c72;
+  --c1: #241760; --c2: #4b2fd0; --c3: #a77bff; --c4: #ff4d5e; --c5: #ffc93c;
+  --stripe: linear-gradient(90deg, #241760 0 30%, #4b2fd0 30% 60%, #a77bff 60% 86%, #ff4d5e 86% 93%, #ffc93c 93%);
+  --bar: linear-gradient(90deg, #4b2fd0 0%, #a77bff 70%, #ff4d5e 90%, #ffc93c 100%);
+  --l0: #1c1842; --l1: #36287e; --l2: #5a3fc6; --l3: #8b5cff; --l4: #d6b2ff;
+  --font-display: "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-spacing: 0.02em;
+  --radius: 14px;
+  --border-width: 1px;
+  --backdrop:
+    radial-gradient(circle at 115% 45%, transparent 0 210px, rgba(255, 77, 94, 0.45) 210px 212px, transparent 213px 262px, rgba(255, 201, 60, 0.40) 262px 263.5px, transparent 265px),
+    repeating-radial-gradient(circle at 115% 45%, transparent 0 22px, rgba(167, 123, 255, 0.10) 22px 24px),
+    radial-gradient(ellipse 60% 70% at 0% 0%, rgba(75, 47, 208, 0.40), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, rgba(40, 90, 255, 0.25), transparent 70%);
+}
+
+/* The Slow Rush (2020) — a room drowning in orange sand; rust, ochre, dusty pink light, a sliver of sky. */
+[data-theme="the-slow-rush"] {
+  --scheme: dark;
+  --bg: #1b0d05;
+  --surface: rgba(46, 22, 9, 0.80);
+  --surface-2: rgba(72, 36, 15, 0.90);
+  --border: #5d3517;
+  --text: #fcebd8;
+  --muted: #cfa27c;
+  --accent: #ff8a3d;
+  --accent-text: #1b0d05;
+  --danger: #ff6a5c;
+  --c1: #8f3412; --c2: #e0702a; --c3: #f4ad62; --c4: #e9b8a6; --c5: #7fa6b8;
+  --stripe: linear-gradient(90deg, #4a1d0b 0 18%, #8f3412 18% 40%, #e0702a 40% 70%, #f4ad62 70% 88%, #e9b8a6 88% 95%, #7fa6b8 95%);
+  --bar: linear-gradient(90deg, #8f3412, #e0702a 60%, #f4ad62);
+  --l0: #33200f; --l1: #6b3a12; --l2: #a85516; --l3: #e8771e; --l4: #ffc47c;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --display-weight: 600;
+  --display-spacing: 0;
+  --radius: 10px;
+  --border-width: 1px;
+  --backdrop:
+    radial-gradient(ellipse 130% 45% at 50% 108%, rgba(240, 130, 55, 0.38), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 0%, rgba(127, 166, 184, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 15% 10%, rgba(233, 184, 166, 0.12), transparent 70%),
+    repeating-linear-gradient(172deg, transparent 0 18px, rgba(255, 170, 100, 0.04) 18px 20px),
+    linear-gradient(180deg, #2b1407 0%, #1b0d05 65%);
+}
+
+/* Lonerism (2012) — washed-out sky through a black iron fence; park greens, pastel pinks, a little orange. */
+[data-theme="lonerism"] {
+  --scheme: light;
+  --bg: #eef0f3;
+  --surface: rgba(255, 255, 255, 0.80);
+  --surface-2: rgba(246, 244, 248, 0.96);
+  --border: #d3d5df;
+  --text: #24262f;
+  --muted: #676b7b;
+  --accent: #c2569c;
+  --accent-text: #ffffff;
+  --danger: #d6455d;
+  --c1: #dfe4ea; --c2: #1f1f22; --c3: #87a275; --c4: #f2b8cf; --c5: #f09a52;
+  --stripe: linear-gradient(90deg, #dfe4ea 0 38%, #1f1f22 38% 46%, #87a275 46% 72%, #f2b8cf 72% 90%, #f09a52 90%);
+  --bar: linear-gradient(90deg, #87a275, #f2b8cf 70%, #f09a52);
+  --l0: #e0e2ea; --l1: #f8c8da; --l2: #ef9cc1; --l3: #c47ed8; --l4: #7b63d6;
+  --font-display: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-spacing: 0.01em;
+  --radius: 18px;
+  --border-width: 1px;
+  --backdrop:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(25, 25, 30, 0.10) 46px 49px),
+    radial-gradient(ellipse 50% 40% at 10% 15%, rgba(242, 184, 207, 0.55), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 92% 25%, rgba(135, 162, 117, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 60% 100%, rgba(240, 154, 82, 0.28), transparent 70%);
+}
+
+/* Innerspeaker (2010) — kaleidoscopic mountain tunnel: deep teal and green, blue sky, gold and a touch of violet. */
+[data-theme="innerspeaker"] {
+  --scheme: dark;
+  --bg: #061417;
+  --surface: rgba(9, 34, 38, 0.80);
+  --surface-2: rgba(14, 52, 56, 0.90);
+  --border: #1d4a4d;
+  --text: #e2f5ef;
+  --muted: #8eb9ad;
+  --accent: #3fd6a0;
+  --accent-text: #052018;
+  --danger: #ff7a7a;
+  --c1: #0c4b4a; --c2: #1f8a70; --c3: #4aa8d8; --c4: #f2b134; --c5: #8a5fd6;
+  --stripe: linear-gradient(90deg, #0c4b4a 0 26%, #1f8a70 26% 52%, #4aa8d8 52% 76%, #f2b134 76% 92%, #8a5fd6 92%);
+  --bar: linear-gradient(90deg, #1f8a70, #4aa8d8 60%, #f2b134);
+  --l0: #0f292c; --l1: #135b4c; --l2: #1b8f68; --l3: #3fd6a0; --l4: #cdf563;
+  --font-display: "Futura", "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-spacing: 0.04em;
+  --radius: 22px;
+  --border-width: 1px;
+  --backdrop:
+    repeating-conic-gradient(from 0deg at 75% 25%, rgba(63, 214, 160, 0.06) 0 7deg, transparent 7deg 14deg),
+    radial-gradient(circle at 75% 25%, rgba(242, 177, 52, 0.22), transparent 30%),
+    radial-gradient(circle at 75% 25%, rgba(74, 168, 216, 0.18), transparent 55%),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgba(138, 95, 214, 0.20), transparent 70%);
+}
+
+/* Is This It (2001) — stark black-and-white photograph, a little warm skin tone. */
+[data-theme="is-this-it"] {
+  --scheme: light;
+  --bg: #f2efe8;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-2: #f7f5f0;
+  --border: #141414;
+  --text: #111111;
+  --muted: #5a5a5a;
+  --accent: #111111;
+  --accent-text: #ffffff;
+  --danger: #b3261e;
+  --c1: #0d0d0d; --c2: #f2efe8; --c3: #8a857c; --c4: #c9c4b9; --c5: #c49a76;
+  --stripe: linear-gradient(90deg, #0d0d0d 0 45%, #8a857c 45% 60%, #c9c4b9 60% 75%, #f2efe8 75% 94%, #c49a76 94%);
+  --bar: linear-gradient(90deg, #111, #111);
+  --l0: #e4e0d8; --l1: #bdb8ae; --l2: #8a857c; --l3: #4a4742; --l4: #0d0d0d;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display-weight: 800;
+  --display-spacing: -0.02em;
+  --radius: 0px;
+  --border-width: 2px;
+  --backdrop:
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1.2px) 0 0 / 5px 5px,
+    linear-gradient(115deg, transparent 0 62%, rgba(196, 154, 118, 0.12) 62% 70%, transparent 70%);
+}
+
+/* Room on Fire (2003) — blocky pop-art painting: red, blue, yellow, green on cream and black. */
+[data-theme="room-on-fire"] {
+  --scheme: dark;
+  --bg: #120e0f;
+  --surface: rgba(28, 22, 24, 0.86);
+  --surface-2: rgba(44, 34, 36, 0.94);
+  --border: #3b2f31;
+  --text: #f7efe5;
+  --muted: #b8a698;
+  --accent: #ff3b2f;
+  --accent-text: #ffffff;
+  --danger: #ff7a6b;
+  --c1: #e63228; --c2: #2f5fae; --c3: #f2c12e; --c4: #2b8a57; --c5: #f3e9d2;
+  --stripe: linear-gradient(90deg, #e63228 0 28%, #2f5fae 28% 50%, #f2c12e 50% 68%, #111 68% 78%, #2b8a57 78% 88%, #f3e9d2 88%);
+  --bar: linear-gradient(90deg, #2f5fae 0 33%, #f2c12e 33% 66%, #e63228 66%);
+  --l0: #29201f; --l1: #2f5fae; --l2: #e0a72a; --l3: #f06a25; --l4: #ff3b2f;
+  --font-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 900;
+  --display-spacing: -0.01em;
+  --radius: 4px;
+  --border-width: 1px;
+  --backdrop:
+    conic-gradient(from 90deg at 50% 50%,
+      rgba(230, 50, 40, 0.10) 0 25%, rgba(47, 95, 174, 0.10) 0 50%,
+      rgba(242, 193, 46, 0.08) 0 75%, rgba(43, 138, 87, 0.06) 0) 0 0 / 260px 260px;
+}
+
+/* The New Abnormal (2020) — loud painted canvas: yellow, red-orange, cobalt, teal, chalk white. */
+[data-theme="the-new-abnormal"] {
+  --scheme: dark;
+  --bg: #15100b;
+  --surface: rgba(33, 25, 17, 0.84);
+  --surface-2: rgba(50, 38, 25, 0.92);
+  --border: #4a3a26;
+  --text: #fff4e0;
+  --muted: #cdb48f;
+  --accent: #ffcf3a;
+  --accent-text: #15100b;
+  --danger: #ff6d4d;
+  --c1: #ffcf3a; --c2: #ff5d3a; --c3: #2f6cf3; --c4: #2fb3a3; --c5: #f6efe0;
+  --stripe: linear-gradient(90deg, #ffcf3a 0 34%, #ff5d3a 34% 56%, #2f6cf3 56% 74%, #2fb3a3 74% 88%, #f6efe0 88%);
+  --bar: linear-gradient(90deg, #2fb3a3, #ffcf3a 60%, #ff5d3a);
+  --l0: #2a2119; --l1: #1d6f7a; --l2: #2fb3a3; --l3: #ffcf3a; --l4: #ff5d3a;
+  --font-display: "Marker Felt", "Comic Neue", "Trebuchet MS", sans-serif;
+  --display-weight: 700;
+  --display-spacing: 0.01em;
+  --radius: 12px;
+  --border-width: 1px;
+  --backdrop:
+    radial-gradient(ellipse 30% 25% at 12% 18%, rgba(255, 93, 58, 0.24), transparent 70%),
+    radial-gradient(ellipse 25% 30% at 85% 12%, rgba(47, 179, 163, 0.22), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 70% 85%, rgba(255, 207, 58, 0.20), transparent 70%),
+    radial-gradient(ellipse 25% 20% at 20% 80%, rgba(47, 108, 243, 0.20), transparent 70%);
+}
